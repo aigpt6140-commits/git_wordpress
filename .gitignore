@@ -1,0 +1,27 @@
+# WordPress core
+wp-admin/
+wp-includes/
+
+# Configuration
+wp-config.php
+.env
+
+# Uploads
+wp-content/uploads/
+
+# Cache
+wp-content/cache/
+wp-content/upgrade/
+
+# Backup files
+*.sql
+*.zip
+*.tar
+*.gz
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
