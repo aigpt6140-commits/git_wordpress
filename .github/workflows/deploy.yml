@@ -26,7 +26,8 @@ jobs:
 
       - name: Upload files
         run: |
+          set -o pipefail
           test -n "$DEPLOY_PATH" || { echo "SERVER_PATH secret is missing"; exit 1; }
-          rsync -avz --exclude='.git*' --exclude='wp-config.php' \
-            -e "ssh -i ~/.ssh/deploy_key -p $PORT" \
-            ./ "$SSH_USER@$HOST:$DEPLOY_PATH/"
+          tar -czf - --exclude='.git*' --exclude='wp-config.php' . |
+            ssh -i ~/.ssh/deploy_key -p "$PORT" "$SSH_USER@$HOST" \
+              "mkdir -p '$DEPLOY_PATH' && tar -xzf - -C '$DEPLOY_PATH'"
