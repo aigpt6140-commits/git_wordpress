@@ -8,21 +8,20 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    env:
-      HOST: ${{ secrets.SERVER_HOST }}
-      PORT: ${{ secrets.SERVER_PORT }}
-      SSH_USER: ${{ secrets.SERVER_USER }}
-      SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
-      DEPLOY_PATH: ${{ secrets.SERVER_PATH }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - name: Set up SSH
-        run: |
-          mkdir -p ~/.ssh
-          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -p "$PORT" -H "$HOST" >> ~/.ssh/known_hosts
+      - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          server-dir: public_html/projects/g1/git-wordpress/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            wp-config.php
 
       - name: Upload files
         run: |
